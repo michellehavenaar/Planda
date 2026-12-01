@@ -1,5 +1,4 @@
 import RolePicker from "./RolePicker";
-import { useState } from "react";
 import UserPicker from "./UserPicker";
 import type { User } from "../data/users";
 
@@ -8,13 +7,18 @@ export type Role = "teacher" | "student";
 interface UserSelectProps {
   user: User | undefined;
   onUserChange: (user: User | undefined) => void;
+  userRole: Role | undefined;
+  onRoleChange: (role: Role | undefined) => void;
 }
 
-export default function UserSelect({ user, onUserChange }: UserSelectProps) {
-  const [userRole, setUserRole] = useState<Role | undefined>();
-
+export default function UserSelect({
+  user,
+  onUserChange,
+  userRole,
+  onRoleChange,
+}: UserSelectProps) {
   const handleSwitchUser = () => {
-    setUserRole(undefined);
+    onRoleChange(undefined);
     onUserChange(undefined);
   };
 
@@ -34,7 +38,7 @@ export default function UserSelect({ user, onUserChange }: UserSelectProps) {
           </div>
         </div>
 
-        {!userRole && <RolePicker onRoleChange={setUserRole} />}
+        {!userRole && <RolePicker onRoleChange={onRoleChange} />}
 
         {userRole && !user && (
           <UserPicker role={userRole} onUserChange={onUserChange} />
